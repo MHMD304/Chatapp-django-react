@@ -91,34 +91,37 @@ Token is validated inside `ChatConsumer.connect`.
 ---
 
 ## 🧑‍💻 Setup (Development)
+
 ### 1️⃣ Backend
+
 ```bash
-# From repository root
+# From the repository root
 python -m venv .venv
-.venv\Scripts\activate     # PowerShell: .\.venv\Scripts\Activate.ps1
+# Windows PowerShell: .\\.venv\\Scripts\\Activate.ps1
+# macOS / Linux: source .venv/bin/activate
 pip install -r requirements.txt
 
-# Create database and apply migrations
+# Apply database migrations
 python chatapppoj/manage.py migrate
 
-# (Optional) Create an admin user
+# Optional: create an admin user
 python chatapppoj/manage.py createsuperuser
 
-# Ensure Redis is running locally (127.0.0.1:6379)
-
-# Run ASGI server (required for WebSockets)
+# Start Redis locally (127.0.0.1:6379), then run the ASGI server
 python -m daphne -p 8000 chatapppoj.chatapppoj.asgi:application
-# Alternatively:
-python chatapppoj/manage.py runserver
-### 2️⃣ frontend
+```
+
+### 2️⃣ Frontend
+
+```bash
 cd frontend
 npm install
 
-# Optionally set your backend API URL
-# echo VITE_API_URL=http://127.0.0.1:8000 > .env
-
+# Optional: configure frontend/.env
+# VITE_API_URL=http://127.0.0.1:8000
 npm run dev
 ```
+
 ## 🔐 Configuration Notes
 
 The backend SECRET_KEY is currently hardcoded (for demo).

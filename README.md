@@ -119,9 +119,9 @@ npm install
 
 npm run dev
 ```
-## 🧑‍💻 Setup (Development)
+## 🔐 Configuration Notes
 
-Backend SECRET_KEY is currently hardcoded (for demo).
+The backend SECRET_KEY is currently hardcoded (for demo).
 → In production, load from environment variables and disable DEBUG.
 
 Frontend expects VITE_API_URL inside frontend/.env
